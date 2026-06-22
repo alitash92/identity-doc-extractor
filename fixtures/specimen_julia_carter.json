@@ -1,0 +1,38 @@
+{
+  "doc_id": "specimen_julia_carter",
+  "image": "passport_scan.jpg",
+  "document_type": "passport",
+  "notes": "ICAO 9303 specimen passport (UTO/Utopia convention). All data fictional. MRZ is NOT stored here — it is generated at runtime by idverify.mrz.generator from the 'document' facts below, so check digits are correct by construction.",
+  "document": {
+    "doc_type": "P",
+    "issuing_country": "UTO",
+    "surname": "CARTER",
+    "given_names": "JULIA MAE",
+    "document_number": "X4815162",
+    "nationality": "UTO",
+    "birth_date": "910314",
+    "sex": "F",
+    "expiry_date": "270722",
+    "personal_number": ""
+  },
+  "visual_zone": {
+    "surname":         { "value": "CARTER",     "confidence": 0.99, "bbox": [128, 96, 188, 26] },
+    "given_names":     { "value": "JULIA MAE",  "confidence": 0.99, "bbox": [128, 142, 262, 26] },
+    "document_number": { "value": "X4815162",   "confidence": 0.99, "bbox": [128, 234, 196, 26] },
+    "date_of_birth":   { "value": "1991-03-14", "confidence": 0.98, "bbox": [128, 188, 224, 26] },
+    "sex":             { "value": "F",          "confidence": 0.99, "bbox": [372, 188, 30, 26] },
+    "nationality":     { "value": "UTO",        "confidence": 0.97, "bbox": [372, 142, 150, 26] },
+    "expiry_date":     { "value": "2027-07-22", "confidence": 0.62, "bbox": [372, 234, 210, 26], "glare": true }
+  },
+  "mrz_corruption": [],
+  "vision_fallback": {
+    "expiry_date": { "value": "2027-07-22", "confidence": 0.87, "note": "laminate glare over expiry zone; re-read from field crop" }
+  },
+  "gpu_reference_timings_ms": {
+    "preprocess_deskew": 180,
+    "paddleocr_gpu": 520,
+    "mrz_parse_checksum": 95,
+    "claude_vision_fallback": 1310,
+    "merge_validate": 307
+  }
+}

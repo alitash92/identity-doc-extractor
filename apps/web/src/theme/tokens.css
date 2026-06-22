@@ -1,0 +1,77 @@
+/* ID-Verify design tokens — forensic machine-vision identity.
+   Ink-navy panels + phosphor cyan, mono-first. This palette belongs to
+   ID-Verify specifically and is carried over from the project's original
+   static forensic console so the portfolio reads consistently. */
+:root {
+  --bg: #0d1117;
+  --panel: #11161d;
+  --panel-2: #0a0e13;
+  --line: #1d2630;
+  --line-soft: #161d26;
+
+  --cyan: #67e8f9;
+  --cyan-dim: #155e6b;
+  --ok: #4ade80;
+  --ok-deep: #15803d;
+  --warn: #fbbf24;
+  --warn-deep: #b45309;
+  --bad: #f87171;
+  --bad-deep: #b91c1c;
+  --violet: #c4b5fd;
+
+  --txt: #d7dde6;
+  --mut: #6b7686;
+  --faint: #404b5a;
+
+  --mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --sans: 'Inter', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+  /* Marketing shell tokens */
+  --bg-raised: #0f1822;
+  --panel-border: #1d2630;
+  --accent: #67e8f9;
+  --accent-soft: rgba(103,232,249,0.12);
+  --ink-dim: #6b7686;
+  --ink-faint: #404b5a;
+  --amber: #fbbf24;
+  --amber-soft: rgba(251,191,36,0.12);
+  --green-soft: rgba(74,222,128,0.12);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--txt);
+  background:
+    radial-gradient(1200px 500px at 70% -10%, rgba(103, 232, 249, 0.045), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint engineering grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+}

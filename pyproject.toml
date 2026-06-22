@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "identity-doc-extractor"
+version = "1.0.0"
+description = "ID-Verify: passport/ID extraction API — GPU OCR primary, Claude Vision per-field fallback, ICAO 9303 MRZ checksum cross-validated against the visual zone, PII masking + 72h purge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ali T." }]
+keywords = ["ocr", "mrz", "icao-9303", "kyc", "identity", "fastapi", "claude"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: FastAPI",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.6",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+# Production GPU path — never required to run the demo or tests:
+gpu = ["paddleocr>=2.7", "paddlepaddle-gpu>=2.6"]
+# Real Claude Vision fallback — mock is the default:
+vision = ["anthropic>=0.40"]
+
+[project.urls]
+Repository = "https://github.com/ali-t-portfolio/identity-doc-extractor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,29 @@
+# Default stack: CPU + mock engines. `docker compose up` works on any
+# machine — no API keys, no GPU — and passes the same tests as CI.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MOCK_MODE: "true"
+      OCR_ENGINE: mock-paddle
+    # ── Production GPU variant (documented, not the default) ─────────────
+    # The deployed service runs the same app on an NVIDIA runtime:
+    #
+    #   1. Base image:        nvidia/cuda:12.3.2-cudnn9-runtime-ubuntu22.04
+    #   2. Install extras:    pip install ".[gpu,vision]"
+    #   3. Env:               MOCK_MODE=false OCR_ENGINE=paddle-gpu
+    #                         ANTHROPIC_API_KEY=<real key>
+    #   4. GPU reservation (uncomment on a host with nvidia-container-toolkit):
+    #
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    #
+    # Reference hardware for the timing waterfall: RTX A5000, CUDA 12 —
+    # 520ms PaddleOCR stage, 2.4s end-to-end including the Vision fallback.

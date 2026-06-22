@@ -1,0 +1,32 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# env / secrets
+.env
+*.pem
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
+
+# node / react console
+node_modules/
+web-dist/
+
+# generated pipeline run for the console (produced by `make demo`)
+web/run.json
+
+# scratch
+web/.http.pid
+screenshots-audit/

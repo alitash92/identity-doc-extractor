@@ -1,0 +1,32 @@
+{
+  "name": "idverify-extraction-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ID-Verify extraction console — a React + Vite + TypeScript front-end over the ID-Verify identity-document pipeline. Renders the extracted identity fields with per-field confidence and engine attribution, the recomputed TD3 MRZ check digits, the MRZ-vs-visual cross-check, and the flagged/handled-failure review path from the committed fixture run. Fully offline: no API keys, no GPU, no backend.",
+  "author": "Ali T.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "predev": "node scripts/ensure-run.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ensure-run.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "playwright": "^1.61.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "^6.30.4",
+    "typescript": "5.7.2",
+    "vite": "5.4.11"
+  }
+}
